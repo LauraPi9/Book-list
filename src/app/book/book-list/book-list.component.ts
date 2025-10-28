@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
 import { Book } from '../book';
+import { BookDetail } from '../book-detail/book-detail';
 import { BookService } from '../book.service';
 
 
@@ -11,10 +12,10 @@ import { BookService } from '../book.service';
 })
 export class BookListComponent implements OnInit {
 
-  books: Array<Book> =[];
+  books: Array<BookDetail> =[];
   constructor(private bookService: BookService) { }
 
-  selectedBook!:Book;
+  selectedBook!: BookDetail;
   selected = false;
 
  
@@ -25,7 +26,7 @@ export class BookListComponent implements OnInit {
     })
   }
 
-   onSelect(book: Book): void {
+  onSelect(book: BookDetail): void {
     this.selectedBook = book;
     this.selected = true;
     // Log para ayudar a depurar que la selección se dispara

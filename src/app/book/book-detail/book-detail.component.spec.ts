@@ -8,6 +8,7 @@ import { Editorial } from '../../editorial/editorial';
 import {faker} from '@faker-js/faker';
 import { BookDetail } from './book-detail';
 import { Author } from '../../author/author';
+import { Review } from '../review';
 
 describe('BookDetailComponent', () => {
   let component: BookDetailComponent;
@@ -107,5 +108,26 @@ it('should have one dd tag for component.bookDetail.isbn', () => {
    });
    expect(node?.nativeElement.nextSibling.textContent).toContain(component.bookDetail.editorial.name);
  });
+
+it('should display reviews when present', () => {
+  const reviews: Review[] = [];
+  for (let i = 0; i < 2; i++) {
+    reviews.push(
+      new Review(
+        faker.number.int(),
+  faker.internet.domainName(),
+        faker.lorem.sentence(),
+        faker.lorem.paragraph()
+      )
+    );
+  }
+
+  component.bookDetail.reviews = reviews;
+  fixture.detectChanges();
+
+  const reviewNodes = debug.queryAll(By.css('dd.review'));
+  expect(reviewNodes).toHaveSize(2);
+  expect(reviewNodes[0].nativeElement.textContent).toContain(reviews[0].description);
+});
 
 });
